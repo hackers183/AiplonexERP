@@ -46,11 +46,12 @@ export default function Dashboard() {
   if (isLoading || statsLoading) {
     return (
       <div className="flex items-center justify-center h-64">
-        <div className="text-center">
-          <div className="w-8 h-8 bg-gradient-aiplonex rounded-lg flex items-center justify-center text-white font-bold text-sm mx-auto mb-4">
+        <div className="text-center animate-fade-in">
+          <div className="w-12 h-12 bg-gradient-aiplonex rounded-2xl flex items-center justify-center text-white font-bold text-lg mx-auto mb-6 shadow-modern-lg">
             A
           </div>
-          <p className="text-slate-600">Loading dashboard...</p>
+          <div className="shimmer w-32 h-4 bg-muted rounded-full mx-auto mb-2"></div>
+          <p className="text-muted-foreground">Loading dashboard...</p>
         </div>
       </div>
     );
@@ -64,19 +65,19 @@ export default function Dashboard() {
       {/* Page Header */}
       <div className="md:flex md:items-center md:justify-between">
         <div className="flex-1 min-w-0">
-          <h2 className="text-2xl font-bold leading-7 text-slate-900 sm:text-3xl sm:truncate">
+          <h2 className="text-3xl font-bold bg-gradient-to-r from-foreground to-muted-foreground bg-clip-text text-transparent sm:text-4xl sm:truncate">
             Dashboard
           </h2>
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-2 text-lg text-muted-foreground">
             Welcome back! Here's what's happening at Aiplonex today.
           </p>
         </div>
-        <div className="mt-4 flex md:mt-0 md:ml-4">
-          <Button variant="outline" className="mr-3">
+        <div className="mt-6 flex space-x-3 md:mt-0 md:ml-4">
+          <Button variant="outline" className="border-border hover:bg-accent">
             <ExternalLink className="mr-2 h-4 w-4" />
             Export Report
           </Button>
-          <Button className="bg-primary hover:bg-blue-700">
+          <Button className="bg-gradient-aiplonex hover:opacity-90 text-white shadow-modern">
             <Plus className="mr-2 h-4 w-4" />
             New Project
           </Button>
@@ -84,7 +85,7 @@ export default function Dashboard() {
       </div>
 
       {/* Stats Grid */}
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
         <StatsCard
           title="Active Projects"
           value={stats?.activeProjects?.toString() || "0"}
@@ -93,6 +94,8 @@ export default function Dashboard() {
           icon={BarChart3}
           iconColor="text-primary"
           iconBg="bg-primary/10"
+          className="animate-fade-in"
+          style={{ animationDelay: '100ms' }}
         />
         <StatsCard
           title="Revenue"
@@ -100,8 +103,10 @@ export default function Dashboard() {
           change="+8.2%"
           changeType="positive"
           icon={DollarSign}
-          iconColor="text-accent"
-          iconBg="bg-accent/10"
+          iconColor="text-chart-2"
+          iconBg="bg-chart-2/10"
+          className="animate-fade-in"
+          style={{ animationDelay: '200ms' }}
         />
         <StatsCard
           title="Total Clients"
@@ -109,8 +114,10 @@ export default function Dashboard() {
           change="+4.8%"
           changeType="positive"
           icon={Users}
-          iconColor="text-secondary"
-          iconBg="bg-secondary/10"
+          iconColor="text-chart-4"
+          iconBg="bg-chart-4/10"
+          className="animate-fade-in"
+          style={{ animationDelay: '300ms' }}
         />
         <StatsCard
           title="Pending Tasks"
@@ -118,18 +125,20 @@ export default function Dashboard() {
           change="-2.1%"
           changeType="negative"
           icon={ClipboardList}
-          iconColor="text-amber-600"
-          iconBg="bg-amber-100"
+          iconColor="text-chart-5"
+          iconBg="bg-chart-5/10"
+          className="animate-fade-in"
+          style={{ animationDelay: '400ms' }}
         />
       </div>
 
       {/* Main Content Grid */}
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
         {/* Recent Projects */}
-        <Card>
+        <Card className="glass shadow-modern animate-fade-in" style={{ animationDelay: '500ms' }}>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-4">
-            <CardTitle className="text-lg font-medium">Recent Projects</CardTitle>
-            <Button variant="ghost" size="sm" className="text-primary hover:text-blue-700">
+            <CardTitle className="text-lg font-semibold text-foreground">Recent Projects</CardTitle>
+            <Button variant="ghost" size="sm" className="text-primary hover:bg-accent">
               View all
             </Button>
           </CardHeader>

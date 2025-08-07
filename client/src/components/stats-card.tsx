@@ -1,56 +1,62 @@
 import { Card, CardContent } from "@/components/ui/card";
-import { LucideIcon } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { ArrowUpIcon, ArrowDownIcon } from "lucide-react";
 
 interface StatsCardProps {
   title: string;
-  value: string;
+  value: string | number;
   change?: string;
   changeType?: "positive" | "negative";
-  icon: LucideIcon;
-  iconColor: string;
-  iconBg: string;
+  icon: React.ComponentType<any>;
+  iconColor?: string;
+  iconBg?: string;
+  className?: string;
+  style?: React.CSSProperties;
 }
 
 export default function StatsCard({
   title,
   value,
   change,
-  changeType,
+  changeType = "positive",
   icon: Icon,
-  iconColor,
-  iconBg,
+  iconColor = "text-primary",
+  iconBg = "bg-primary/10",
+  className,
+  style,
 }: StatsCardProps) {
   return (
-    <Card className="overflow-hidden shadow">
-      <CardContent className="p-5">
-        <div className="flex items-center">
-          <div className="flex-shrink-0">
-            <div className={`w-8 h-8 ${iconBg} rounded-md flex items-center justify-center`}>
-              <Icon className={`w-5 h-5 ${iconColor}`} />
+    <Card className={cn("glass shadow-modern hover:shadow-modern-lg transition-all duration-300 hover:scale-[1.02]", className)} style={style}>
+      <CardContent className="p-6">
+        <div className="flex items-center justify-between">
+          <div className="space-y-2">
+            <p className="text-sm font-medium text-muted-foreground">{title}</p>
+            <div className="flex items-baseline space-x-2">
+              <p className="text-2xl font-bold text-foreground">{value}</p>
+              {change && (
+                <span
+                  className={cn(
+                    "flex items-center text-xs font-medium",
+                    changeType === "positive"
+                      ? "text-emerald-600"
+                      : "text-red-600"
+                  )}
+                >
+                  {changeType === "positive" ? (
+                    <ArrowUpIcon className="h-3 w-3 mr-1" />
+                  ) : (
+                    <ArrowDownIcon className="h-3 w-3 mr-1" />
+                  )}
+                  {change}
+                </span>
+              )}
             </div>
           </div>
-          <div className="ml-5 w-0 flex-1">
-            <dl>
-              <dt className="text-sm font-medium text-slate-500 truncate">{title}</dt>
-              <dd className="text-lg font-medium text-slate-900">{value}</dd>
-            </dl>
+          <div className={cn("p-3 rounded-xl", iconBg)}>
+            <Icon className={cn("h-6 w-6", iconColor)} />
           </div>
         </div>
       </CardContent>
-      {change && (
-        <div className="bg-slate-50 px-5 py-3">
-          <div className="text-sm">
-            <span
-              className={`font-medium ${
-                changeType === "positive" ? "text-accent" : "text-red-600"
-              }`}
-            >
-              {change}
-            </span>
-            <span className="text-slate-500"> from last month</span>
-          </div>
-        </div>
-      )}
     </Card>
   );
 }
