@@ -8,6 +8,7 @@ import {
   FileText, 
   UserCheck, 
   Brain,
+  Shield,
   X
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -25,6 +26,10 @@ const navigation = [
   { name: "Invoices", href: "/invoices", icon: FileText },
   { name: "Employees", href: "/employees", icon: UserCheck },
   { name: "AI Automations", href: "/automations", icon: Brain },
+];
+
+const adminNavigation = [
+  { name: "Admin Panel", href: "/admin", icon: Shield, roles: ["founder", "admin"] },
 ];
 
 function SidebarContent() {
@@ -70,6 +75,42 @@ function SidebarContent() {
             </Link>
           );
         })}
+
+        {/* Admin Navigation */}
+        {user && (user.role === "founder" || user.role === "admin") && (
+          <div className="pt-6">
+            <div className="px-2 pb-2">
+              <h3 className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
+                Administration
+              </h3>
+            </div>
+            {adminNavigation.map((item) => {
+              const isActive = location === item.href;
+              return (
+                <Link key={item.name} href={item.href}>
+                  <a
+                    className={cn(
+                      "group flex items-center px-2 py-2 text-sm font-medium rounded-md transition-colors",
+                      isActive
+                        ? "bg-red-600 text-white"
+                        : "text-slate-600 hover:text-slate-900 hover:bg-slate-50"
+                    )}
+                  >
+                    <item.icon
+                      className={cn(
+                        "mr-3 h-5 w-5 flex-shrink-0",
+                        isActive
+                          ? "text-white"
+                          : "text-red-500 group-hover:text-red-600"
+                      )}
+                    />
+                    {item.name}
+                  </a>
+                </Link>
+              );
+            })}
+          </div>
+        )}
       </nav>
       
       {/* User Profile */}
@@ -78,7 +119,7 @@ function SidebarContent() {
           <div>
             <img
               className="inline-block h-9 w-9 rounded-full object-cover"
-              src={user?.profileImageUrl || `https://ui-avatars.com/api/?name=${user?.firstName}+${user?.lastName}&background=3B82F6&color=fff`}
+              src={user?.profileImageUrl || `https://ui-avatars.com/api/?name=${(user?.firstName || '')}+${(user?.lastName || '')}&background=3B82F6&color=fff`}
               alt="User avatar"
             />
           </div>
@@ -90,7 +131,9 @@ function SidebarContent() {
               }
             </p>
             <p className="text-xs font-medium text-slate-500">
-              {user?.role === "admin" ? "Admin" : "Employee"}
+              {user?.role === "founder" ? "Founder" : 
+               user?.role === "admin" ? "Admin" : 
+               user?.role === "manager" ? "Manager" : "Employee"}
             </p>
           </div>
           <Button

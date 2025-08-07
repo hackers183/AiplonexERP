@@ -22,6 +22,17 @@ export interface IStorage {
   // User operations (mandatory for Replit Auth)
   getUser(id: string): Promise<User | undefined>;
   upsertUser(user: UpsertUser): Promise<User>;
+  
+  // Admin operations
+  getAllUsers(): Promise<User[]>;
+  updateUser(id: string, data: Partial<User>): Promise<User>;
+  deleteUser(id: string): Promise<void>;
+  getUserStats(): Promise<{
+    totalUsers: number;
+    activeUsers: number;
+    adminCount: number;
+    managerCount: number;
+  }>;
 
   // Client operations
   getClients(): Promise<Client[]>;
@@ -80,6 +91,39 @@ export class DatabaseStorage implements IStorage {
       })
       .returning();
     return user;
+  }
+
+  // Admin operations
+  async getAllUsers(): Promise<User[]> {
+    return await db.select().from(users).orderBy(desc(users.createdAt));
+  }
+
+  async updateUser(id: string, data: Partial<User>): Promise<User> {
+    const [user] = await db
+      .update(users)
+      .set({ ...data, updatedAt: new Date() })
+      .where(eq(users.id, id))
+      .returning();
+    return user;
+  }
+
+  async deleteUser(id: string): Promise<void> {
+    await db.delete(users).where(eq(users.id, id));
+  }
+
+  async getUserStats(): Promise<{
+    totalUsers: number;
+    activeUsers: number;
+    adminCount: number;
+    managerCount: number;
+  }> {
+    const allUsers = await db.select().from(users);
+    return {
+      totalUsers: allUsers.length,
+      activeUsers: allUsers.filter(user => user.isActive).length,
+      adminCount: allUsers.filter(user => user.role === 'admin' || user.role === 'founder').length,
+      managerCount: allUsers.filter(user => user.role === 'manager').length,
+    };
   }
 
   // Client operations

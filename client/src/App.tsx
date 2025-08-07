@@ -11,6 +11,7 @@ import Projects from "@/pages/projects";
 import Clients from "@/pages/clients";
 import Invoices from "@/pages/invoices";
 import Employees from "@/pages/employees";
+import AdminPage from "@/pages/admin";
 import Layout from "@/components/layout";
 
 function Router() {
@@ -42,6 +43,7 @@ function Router() {
               <Route path="/clients" component={Clients} />
               <Route path="/invoices" component={Invoices} />
               <Route path="/employees" component={Employees} />
+              <Route path="/admin" component={AdminPage} />
               <Route component={NotFound} />
             </Switch>
           </Layout>
